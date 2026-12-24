@@ -129,7 +129,7 @@ runs:
     run: |
       MY_OCI_TOKEN=${{ inputs.build-cache-token }} \
       spack -e myenv buildcache push --base-image ubuntu:22.04 \
-            --unsigned --only dependencies --update-index mochi-buildcache
+            --unsigned --only dependencies --allow-missing --update-index mochi-buildcache
 
   - name: Push dependency packages to buildcache and update index
     if: ${{ (inputs.build-cache-token != 'unspecified') && (inputs.push-only-dependencies == 'false') }}
@@ -137,7 +137,7 @@ runs:
     run: |
       MY_OCI_TOKEN=${{ inputs.build-cache-token }} \
       spack -e myenv buildcache push --base-image ubuntu:22.04 \
-            --unsigned --update-index mochi-buildcache
+            --unsigned --allow-missing --update-index mochi-buildcache
 
   - name: Cleanup mochi-spack-packages
     shell: bash
