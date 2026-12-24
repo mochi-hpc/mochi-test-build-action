@@ -6,6 +6,10 @@ inputs:
     description: 'Version of spack to use'
     required: false
     default: 'develop'
+  spack-packages-version:
+    description: 'Version of spack-packages to use'
+    required: false
+    default: 'develop'
   mochi-spack-packages-version:
     description: 'Version or commit hash of the mochi-spack-packages'
     required: false
@@ -34,6 +38,7 @@ runs:
     uses: spack/setup-spack@v3
     with:
       spack_ref: ${{ inputs.spack-version }}
+      packages_ref: ${{ inputs.spack-packages-version }}
 
   - name: Extract name of calling repository
     id: extract_repo_name
