@@ -63,5 +63,11 @@ jobs:
         spack-version: v0.22.1
         # Reference (main or a commit hash) to use for mochi-spack-packages (default is main)
         mochi-spack-packages-version: main
+        # Additional Spack package repositories, one per line, given as
+        # "<git url> [<path of the repository in the clone> [<branch, tag or commit>]]".
+        # The path defaults to the root of the clone. These repositories take
+        # precedence over mochi-spack-packages, the last one listed first.
+        extra-spack-repos: |
+          https://github.com/diaspora-project/diaspora-spack-packages spack_repo/diaspora
 ```
 
